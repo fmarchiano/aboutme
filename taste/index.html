@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabio Marchianò: freelance bioinformatics for biotech teams</title>
+<meta name="description" content="A PhD bioinformatician who reviews research projects, builds first versions of pipelines and data tools, and takes research software to production.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fabio Marchianò: freelance bioinformatics for biotech teams">
+<meta property="og:description" content="Project reviews, first versions and production upgrades for bioinformatics software.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://fmarchiano.github.io/aboutme/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f2f2f2; --p-ink: #0a0a0a; --p-muted: #6b6b6b;
+  --p-accent: #d92b21; --p-accent-ink: #ffffff; --p-action: #d92b21; --p-action-ink: #ffffff;
+  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #ffffff; --p-inv-muted: #868686;
+  --p-inv-accent: #d92b21; --p-inv-accent-ink: #ffffff; --p-inv-action: #d92b21; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<style>
+  .about__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; border-radius: var(--r-lg); display: block; }
+  .pubs a { color: inherit; text-decoration: none; }
+  @media (max-width: 639px) { #services .frame { flex: none; aspect-ratio: 4 / 3; height: auto; } }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    background: var(--p-ink); color: var(--p-bg); padding: 12px 20px; border-radius: var(--r-sm); font-size: var(--t-small);
+    transition: opacity .2s, transform .2s; z-index: 20; }
+  .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<!-- type: service
+     deal: hero photo, nav nav-mega, close close-photo, footer footer-dark (footer-visit re-dealt: no address to show),
+     rhythm dark-band (#about), buttons solid, mark ring, palette white-signal-red, type instrument
+     moments: photo-chapters in #research -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Fabio Marchianò</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#services">Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Services</p>
+              <a href="#services">Project review<span>Check the science before spending</span></a>
+              <a href="#services">First version<span>A pipeline or data tool</span></a>
+              <a href="#services">Production upgrade<span>Research code that runs unattended</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Research</p>
+              <a href="#research">Bio-platforms<span>AnnoMiner and mitoXplorer</span></a>
+              <a href="#research">Muscle and energy<span>Stem cells, fibers, brown fat</span></a>
+              <a href="#research">Cancer<span>Collagen and cachexia</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#publications">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f178979618-500.webp" alt="One embryo imaged in six confocal channels" data-source="stand-in" data-subject="confocal imaging"></div>
+              <span class="t-card">Ten papers since 2020</span>
+              <span class="t-small muted">Two as first author</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#publications">Papers</a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="btn btn--primary" type="button" data-copy-email>Copy email address</button>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f52989427-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f52989427.webp" srcset="assets/img/photo-f52989427-500.webp 500w, assets/img/photo-f52989427-960.webp 960w, assets/img/photo-f52989427-1280.webp 1280w, assets/img/photo-f52989427.webp 1920w" sizes="100vw" width="1920" height="1536" alt="Human cells under a fluorescence microscope, nuclei in blue and the cytoskeleton in green" style="--ly-pos: 50% 40%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="fluorescence microscopy"></picture>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Bioinformatics for biotech teams</h1>
+        <p class="hero__lead">I'm Fabio Marchianò, PhD in health biology. I build bioinformatics pipelines and data tools, after 10 years in labs and startups in Italy, France, the UK and the USA.</p>
+        <div class="btn-row"><button class="btn btn--primary" type="button" data-copy-email>Copy email address</button><a class="btn btn--secondary" href="#publications">See publications</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="services-h">Services for labs and startups</h2><p>From checking a scientific idea to running it in production.</p></div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+          <li data-peek-to="review" tabindex="0"><span class="rows__name">Scientific project review</span><p>I check whether the biology, the data and the analysis plan hold up before you spend on them.</p></li>
+          <li data-peek-to="mvp" tabindex="0"><span class="rows__name">First version of a tool</span><p>A working pipeline or interactive data tool your team can test with real samples.</p></li>
+          <li data-peek-to="prod" tabindex="0"><span class="rows__name">Production upgrade</span><p>Research code moved to a platform that runs, gets tested and scales without its author.</p></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-5 start-8">
+          <img class="frame__img" data-peek-for="review" src="assets/img/photo-f77326661.webp" alt="Pipettes on a rack beside a lab bench" loading="lazy" data-source="stand-in" data-subject="laboratory pipettes">
+          <img class="frame__img" data-peek-for="mvp" src="assets/img/photo-f62049414.webp" alt="Lines of source code on a monitor" loading="lazy" hidden data-source="stand-in" data-subject="source code">
+          <img class="frame__img" data-peek-for="prod" src="assets/img/photo-f16886979.webp" alt="An aisle of server racks with status lights" loading="lazy" hidden data-source="stand-in" data-subject="server room">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research" data-moment="photo-chapters" aria-labelledby="research-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="research-h">Research behind the tools</h2><p>Ten peer-reviewed papers since 2020 across three areas, two as first author.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f178979618.webp" alt="One embryo imaged in six confocal channels" width="1280" height="853" data-source="stand-in" data-subject="confocal imaging"></figure>
+          <h3>Bio-platforms other labs use</h3>
+          <p>AnnoMiner predicts transcriptional regulators; mitoXplorer maps mitochondrial expression and mutations, in Nucleic Acids Research twice.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f116502270.webp" alt="Skeletal muscle fibers stained pink, with dark nuclei along each fiber" width="1280" height="723" data-source="stand-in" data-subject="skeletal muscle tissue"></figure>
+          <h3>Muscle and energy</h3>
+          <p>Stem cell-derived muscle, myofibril assembly and brown fat development, in eLife, PNAS and Developmental Cell.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f24056886.webp" alt="Breast cancer cells in a stained tissue section" width="1440" height="958" data-source="stand-in" data-subject="breast cancer histology"></figure>
+          <h3>Cancer</h3>
+          <p>Collagen as a marker of breast cancer grade, and muscle mitochondria in pancreatic cancer cachexia.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <div class="section-head"><h2 id="about-h">A scientist who left the lab</h2></div>
+          <div class="stack-4 measure">
+            <p>I build things: bioinformatics pipelines, interactive data tools and occasionally a website that does something it probably shouldn't.</p>
+            <p>I hold a PhD in health biology, genomics and bioinformatics, and worked on cancer genomics, immunogenomics and developmental biology in academic labs and startups.</p>
+          </div>
+        </div>
+        <div class="span-5 start-8 about__photo">
+          <img src="../pic/about.png" alt="Fabio Marchianò smiling, wearing headphones" loading="lazy" data-source="client" data-subject="portrait">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publications" aria-labelledby="pubs-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="pubs-h">Publications, 2020 to 2026</h2><p>Each title opens the paper.</p></div>
+      <div class="grid grid--top pubs">
+        <ul class="rows span-7">
+          <li><a class="rows__name link" href="https://doi.org/10.1016/j.yexmp.2026.105066">Collagen, grade and prognosis in breast cancer</a><p>Experimental and Molecular Pathology, 2026</p></li>
+          <li><a class="rows__name link" href="https://doi.org/10.7554/eLife.93312.2">Muscle mitochondria in cancer cachexia</a><p>eLife, 2024</p></li>
+          <li><a class="rows__name link" href="https://doi.org/10.1016/j.devcel.2023.08.001">Human brown fat development in vitro</a><p>Developmental Cell, 2023</p></li>
+          <li><a class="rows__name link" href="https://doi.org/10.1093/nar/gkac306">mitoXplorer 2.0</a><p>Nucleic Acids Research, 2022, first author</p></li>
+          <li><a class="rows__name link" href="https://doi.org/10.7554/eLife.76649">Self-organisation in iPSC muscle fibers</a><p>eLife, 2022</p></li>
+        </ul>
+        <ul class="rows span-5 start-8">
+          <li><a class="rows__name link" href="https://doi.org/10.1038/s41598-021-94805-1">AnnoMiner</a><p>Scientific Reports, 2021, first author</p></li>
+          <li><a class="rows__name link" href="https://doi.org/10.7554/eLife.63726">Hippo pathway and myofibril assembly</a><p>eLife, 2021</p></li>
+          <li><a class="rows__name link" href="https://doi.org/10.1073/pnas.2022960118">Prednisolone in Duchenne muscle models</a><p>PNAS, 2021</p></li>
+          <li><a class="rows__name link" href="https://doi.org/10.1186/s12862-021-01866-x">Epithelial morphogenesis in a sponge</a><p>BMC Evolutionary Biology, 2021</p></li>
+          <li><a class="rows__name link" href="https://doi.org/10.1093/nar/gkz1128">mitoXplorer</a><p>Nucleic Acids Research, 2020</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Tell me about your project</h2><p class="t-lead">Project validity, a first version or a production upgrade: one email starts it.</p></div>
+        <button class="btn btn--primary" type="button" data-copy-email>Copy email address</button>
+      </div>
+      <div class="close__media"><img src="assets/img/photo-f179834465-960.webp" alt="Boxes of pipette tips on a lab bench" loading="lazy" data-source="stand-in" data-subject="pipette tips"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Fabio Marchianò</a>
+          <p class="footer__lede">Freelance bioinformatics, from project review to production.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Work</h3><ul><li><a href="#services">Services</a></li><li><a href="#research">Research</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About</a></li><li><a href="#publications">Papers</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://www.linkedin.com/in/fabiomarchiano/">LinkedIn</a></li><li><a href="https://github.com/fmarchiano">GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Fabio Marchianò &nbsp; P.IVA 02856570037</span>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <button class="btn btn--primary" type="button" data-copy-email>Copy email address</button>
+</nav>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script>
+document.querySelectorAll('[data-copy-email]').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText('fabio.marchiano.phd@gmail.com').then(() => {
+    const t = document.getElementById('toast');
+    t.textContent = 'Email address copied';
+    t.classList.add('is-on');
+    setTimeout(() => t.classList.remove('is-on'), 2200);
+  });
+}));
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
