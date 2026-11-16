@@ -68,43 +68,37 @@ nav{
 .page{display:none;padding-top:4.5rem;min-height:100vh;}
 .page.active{display:block;}
 
-/* ── HERO ── */
-.hero{
-  position:relative;
-  padding:clamp(5rem,12vh,9rem) clamp(1.5rem,5vw,5rem) clamp(2.5rem,5vh,4rem);
-  max-width:1100px;margin:0 auto;
+/* ── HOME (hero + bio in one screen) ── */
+.home{
+  position:relative;max-width:1100px;margin:0 auto;
+  min-height:calc(100vh - 4.5rem - 5.2rem);
+  padding:clamp(3rem,8vh,6rem) clamp(1.5rem,5vw,5rem);
+  display:grid;grid-template-columns:1fr 260px;
+  grid-template-areas:"head photo" "body photo";
+  grid-template-rows:auto 1fr;column-gap:clamp(3rem,7vw,6rem);
+  align-content:center;
 }
-.hero::before{
+.home::before{
   content:'';position:absolute;top:0;left:clamp(1.5rem,5vw,5rem);
   width:min(46rem,70vw);height:26rem;
   background:radial-gradient(closest-side,rgba(0,245,255,.09),transparent 70%);
   pointer-events:none;z-index:-1;
 }
+.hero{grid-area:head;}
 .hero-name{
   font-size:clamp(2.8rem,6.5vw,5rem);font-weight:600;
-  line-height:1.0;letter-spacing:-.02em;color:var(--w);margin-bottom:1.2rem;
+  line-height:1.0;letter-spacing:-.02em;color:var(--w);margin-bottom:1rem;
   text-wrap:balance;
 }
 .hero-sub{
-  font-size:clamp(.95rem,2vw,1.1rem);font-weight:300;font-style:italic;
-  color:var(--dim2);max-width:52ch;line-height:1.65;
-  text-wrap:pretty;
-}
-
-/* ── ABOUT SECTION ── */
-.about-section{
-  padding:clamp(3rem,7vh,5rem) clamp(1.5rem,5vw,5rem);
-  max-width:1100px;margin:0 auto;
+  font-size:clamp(1rem,2vw,1.15rem);font-weight:300;font-style:italic;
+  color:var(--dim2);max-width:52ch;line-height:1.65;text-wrap:pretty;
 }
 .section-eyebrow{
   font-size:.62rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
   color:var(--accent);margin-bottom:2rem;
 }
-.bio-grid{
-  display:grid;grid-template-columns:220px 1fr;gap:4rem;align-items:start;
-}
-@media(max-width:680px){.bio-grid{grid-template-columns:1fr;gap:2rem;}}
-.bio-frame{position:relative;max-width:241px;}
+.bio-frame{grid-area:photo;align-self:center;position:relative;width:100%;max-width:260px;}
 .bio-frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
 .bio-frame path{vector-effect:non-scaling-stroke;}
 .bio-photo{
@@ -114,10 +108,38 @@ nav{
 }
 .bio-photo:hover{filter:grayscale(0%);}
 .bio-body{
-  font-size:.97rem;font-weight:300;color:var(--dim2);line-height:1.8;
+  grid-area:body;margin-top:2.4rem;max-width:62ch;
+  font-size:1.02rem;font-weight:300;color:var(--dim2);line-height:1.75;
 }
 .bio-body strong{color:var(--w);font-weight:500;}
-.bio-body p+p{margin-top:1.1rem;}
+.bio-body p+p{margin-top:1rem;}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem;margin-top:2.2rem;}
+.btn{
+  font:inherit;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--b);background:var(--cyan);border:1px solid var(--cyan);cursor:pointer;
+  padding:.95rem 1.6rem;min-height:44px;
+  transition:transform .15s,background .2s,color .2s;
+}
+.btn:hover{background:transparent;color:var(--cyan);transform:translateY(-2px);}
+.btn:active{transform:translateY(0) scale(.97);}
+.link-arrow{
+  font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--w);text-decoration:none;padding:.8rem 0;position:relative;
+}
+.link-arrow::after{
+  content:'';position:absolute;left:0;right:0;bottom:.55rem;height:1px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .25s;
+}
+.link-arrow:hover::after{transform:scaleX(1);}
+@media(max-width:760px){
+  .home{
+    grid-template-columns:1fr;grid-template-areas:"head" "photo" "body";
+    min-height:0;row-gap:2rem;padding-top:3rem;
+  }
+  .bio-frame{max-width:220px;}
+  .bio-body{margin-top:0;}
+  .btn{flex:1 1 100%;}
+}
 
 /* ── FOOTER ── */
 footer{
@@ -131,7 +153,7 @@ footer{
 .footer-socials a,.footer-socials button{
   font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
   color:var(--dim);text-decoration:none;
-  background:none;border:none;cursor:pointer;padding:0;
+  font-family:inherit;background:none;border:none;cursor:pointer;padding:.8rem 0;
   transition:color .2s;
 }
 .footer-socials a:hover,.footer-socials button:hover{color:var(--w);}
@@ -321,7 +343,8 @@ footer{
 .gm-left .gm-city-name{right:14px;}
 @media(max-width:520px){
   .nav-links{gap:.7rem;}
-  .nav-links a{font-size:.6rem;letter-spacing:.04em;white-space:nowrap;}
+  .nav-links a{font-size:.6rem;letter-spacing:.04em;white-space:nowrap;padding:.9rem 0;margin:-.9rem 0;}
+  .nav-links a::after{bottom:.75rem;}
   .nav-name{font-size:.82rem;}
 }
 
@@ -361,22 +384,23 @@ footer{
 <!-- ══ HOME ══ -->
 <div class="page active" id="page-home">
 
-  <div class="hero reveal">
-    <h1 class="hero-name">Fabio<br>Marchianò, PhD</h1>
-    <p class="hero-sub">Scientist and software engineer in one</p>
-  </div>
-
-  <div class="about-section">
-    <div class="bio-grid">
-      <div class="bio-frame reveal">
-        <img class="bio-photo" src="pic/about.png" alt="Fabio Marchianò">
-        <svg viewBox="0 0 238 410" preserveAspectRatio="none" fill="none" stroke="#e8e4d8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><clipPath id="bio-clip" clipPathUnits="objectBoundingBox"><path d="M0.0102 0.0093C0.3387 0.0015 0.6536 0.0105 0.9841 0.0099C0.9957 0.3366 0.9763 0.6641 0.9909 0.9934C0.6547 0.9965 0.3355 0.9862 0.0126 0.9898C0.0010 0.6652 0.0198 0.3414 0.0103 0.0093Z"/></clipPath><path stroke-width="1.5" d="M-3.1 4.1C79.6 0.3 158.4 4.6 241.7 4M234.1 -0.8C237.1 136.3 232.2 273.7 236 411.9M241.8 407.1C158.4 408.8 79.6 404.2 -0.4 405.9M3.1 411.4C0.1 273.7 4.9 136.3 2.3 -4.8"/><path stroke-width=".9" opacity=".75" d="M-0.9 1.6C79.6 7.7 158.4 -1.7 241.3 3M233.7 -0.6C238.1 136.3 231.1 273.7 232.8 412.6M241.4 408.4C158.4 402.7 79.6 411 -4.4 409.4M3.5 412.6C-0.7 273.7 7.5 136.3 1.2 -4.1"/></svg>
-      </div>
-      <div class="bio-body reveal">
-        <p>Hi, I'm Fabio! A scientist who escaped the lab ☀️</p>
-        <p>I build things: bioinformatics pipelines, interactive data tools and occasionally a website that does something it probably shouldn't.</p>
-        <p>I hold a <strong>PhD in health biology (genomics and bioinformatics)</strong> and spent 10 years between academic research and startups all over the globe (Italy, France, UK, USA) working on cancer genomics, immunogenomics, developmental biology and developing bioinformatics tools published in top journals.</p>
-        <p>Something you'd like to discuss? Scientific project validity, MVP building, upgrading your platform to production level: get in touch!</p>
+  <div class="home">
+    <div class="hero reveal">
+      <h1 class="hero-name">Fabio<br>Marchianò, PhD</h1>
+      <p class="hero-sub">Scientist and software engineer in one</p>
+    </div>
+    <div class="bio-frame reveal">
+      <img class="bio-photo" src="pic/about.png" alt="Fabio Marchianò">
+      <svg viewBox="0 0 238 410" preserveAspectRatio="none" fill="none" stroke="#e8e4d8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><clipPath id="bio-clip" clipPathUnits="objectBoundingBox"><path d="M0.0102 0.0093C0.3387 0.0015 0.6536 0.0105 0.9841 0.0099C0.9957 0.3366 0.9763 0.6641 0.9909 0.9934C0.6547 0.9965 0.3355 0.9862 0.0126 0.9898C0.0010 0.6652 0.0198 0.3414 0.0103 0.0093Z"/></clipPath><path stroke-width="1.5" d="M-3.1 4.1C79.6 0.3 158.4 4.6 241.7 4M234.1 -0.8C237.1 136.3 232.2 273.7 236 411.9M241.8 407.1C158.4 408.8 79.6 404.2 -0.4 405.9M3.1 411.4C0.1 273.7 4.9 136.3 2.3 -4.8"/><path stroke-width=".9" opacity=".75" d="M-0.9 1.6C79.6 7.7 158.4 -1.7 241.3 3M233.7 -0.6C238.1 136.3 231.1 273.7 232.8 412.6M241.4 408.4C158.4 402.7 79.6 411 -4.4 409.4M3.5 412.6C-0.7 273.7 7.5 136.3 1.2 -4.1"/></svg>
+    </div>
+    <div class="bio-body reveal">
+      <p>Hi, I'm Fabio! A scientist who escaped the lab ☀️</p>
+      <p>I build things: bioinformatics pipelines, interactive data tools and occasionally a website that does something it probably shouldn't.</p>
+      <p>I hold a <strong>PhD in health biology (genomics and bioinformatics)</strong> and spent 10 years between academic research and startups all over the globe (Italy, France, UK, USA) working on cancer genomics, immunogenomics, developmental biology and developing bioinformatics tools published in top journals.</p>
+      <p>Something you'd like to discuss? Scientific project validity, MVP building, upgrading your platform to production level: get in touch!</p>
+      <div class="cta-row">
+        <button class="btn" onclick="copyEmail()">Copy email</button>
+        <a href="#" class="link-arrow" onclick="showPage('publications');return false;">Publications →</a>
       </div>
     </div>
   </div>
