@@ -247,6 +247,7 @@ footer{
 .au-card[aria-pressed="true"]{border-color:var(--accent);}
 .au-card-label{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
 .au-price{display:block;font-size:2.4rem;font-weight:600;letter-spacing:-.02em;color:var(--w);margin:.6rem 0 .1rem;}
+.au-price small{font-size:.85rem;font-weight:400;letter-spacing:.06em;color:var(--dim);}
 .au-meta{display:block;font-size:.75rem;color:var(--dim);letter-spacing:.06em;margin-bottom:1rem;}
 .au-blurb{display:block;font-size:.88rem;font-weight:300;color:var(--dim2);line-height:1.6;}
 .au-note{font-size:.8rem;font-weight:300;color:var(--dim);line-height:1.65;margin:1.2rem 0 0;max-width:80ch;}
@@ -661,7 +662,7 @@ footer{
     <p class="au-sub reveal">Email, notes, reports, spreadsheets. Pick three things that eat your week, I make them run on their own.</p>
 
     <ol class="au-steps reveal">
-      <li><b>Pick and send</b>Choose 3 setups or describe what you need.</li>
+      <li><b>Pick and send</b>Choose 3 automations or describe what you need.</li>
       <li><b>Quote</b>I reply within 48 hours with a price.</li>
       <li><b>45-min call</b>We agree on the scope. No surprises later.</li>
       <li><b>Pay, I build</b>Delivered in about a week.</li>
@@ -670,14 +671,14 @@ footer{
     <div class="au-cards reveal">
       <button type="button" class="au-card" aria-pressed="false" data-aud="solo" onclick="auPick('solo')">
         <span class="au-card-label">Solopreneur / freelancer</span>
-        <span class="au-price">€490</span>
-        <span class="au-meta">3 setups</span>
+        <span class="au-price"><small>from</small> €490</span>
+        <span class="au-meta">for 3 automations</span>
         <span class="au-blurb">Freelancers, scientists, consultants, digital nomads. One person, one setup.</span>
       </button>
       <button type="button" class="au-card" aria-pressed="false" data-aud="team" onclick="auPick('team')">
         <span class="au-card-label">Startup / small team</span>
-        <span class="au-price">€1,490</span>
-        <span class="au-meta">3 setups · up to 5 seats</span>
+        <span class="au-price"><small>from</small> €1,490</span>
+        <span class="au-meta">for 3 automations · up to 5 seats</span>
         <span class="au-blurb">Small companies that want the whole team on the same page. Up to 5 seats.</span>
       </button>
     </div>
@@ -832,7 +833,7 @@ function auCount(){
   const{items,quote}=auState();
   document.getElementById('au-count').textContent=quote
     ?"Custom · I'll send a quote"
-    :items.length+' of 3 selected · '+AU[auAud].price;
+    :items.length+' of 3 selected · from '+AU[auAud].price;
 }
 async function auSend(e){
   e.preventDefault();
