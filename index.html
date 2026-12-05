@@ -113,24 +113,6 @@ nav{
 }
 .bio-body strong{color:var(--w);font-weight:500;}
 .bio-body p+p{margin-top:1rem;}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem;margin-top:2.2rem;}
-.btn{
-  font:inherit;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--b);background:var(--cyan);border:1px solid var(--cyan);cursor:pointer;
-  padding:.95rem 1.6rem;min-height:44px;
-  transition:transform .15s,background .2s,color .2s;
-}
-.btn:hover{background:transparent;color:var(--cyan);transform:translateY(-2px);}
-.btn:active{transform:translateY(0) scale(.97);}
-.link-arrow{
-  font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--w);text-decoration:none;padding:.8rem 0;position:relative;
-}
-.link-arrow::after{
-  content:'';position:absolute;left:0;right:0;bottom:.55rem;height:1px;background:var(--accent);
-  transform:scaleX(0);transform-origin:left;transition:transform .25s;
-}
-.link-arrow:hover::after{transform:scaleX(1);}
 @media(max-width:760px){
   .home{
     grid-template-columns:1fr;grid-template-areas:"head" "photo" "body";
@@ -138,7 +120,6 @@ nav{
   }
   .bio-frame{max-width:220px;}
   .bio-body{margin-top:0;}
-  .btn{flex:1 1 100%;}
 }
 
 /* ── FOOTER ── */
@@ -398,10 +379,6 @@ footer{
       <p>I build things: bioinformatics pipelines, interactive data tools and occasionally a website that does something it probably shouldn't.</p>
       <p>I hold a <strong>PhD in health biology (genomics and bioinformatics)</strong> and spent 10 years between academic research and startups all over the globe (Italy, France, UK, USA) working on cancer genomics, immunogenomics, developmental biology and developing bioinformatics tools published in top journals.</p>
       <p>Something you'd like to discuss? Scientific project validity, MVP building, upgrading your platform to production level: get in touch!</p>
-      <div class="cta-row">
-        <button class="btn" onclick="copyEmail()">Copy email</button>
-        <a href="#" class="link-arrow" onclick="showPage('publications');return false;">Publications →</a>
-      </div>
     </div>
   </div>
 
