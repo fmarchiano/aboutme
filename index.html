@@ -681,13 +681,13 @@ legend+.au-group{margin-top:0;}
     <div class="au-cards reveal">
       <button type="button" class="au-card" aria-pressed="false" data-aud="solo" onclick="auPick('solo')">
         <span class="au-card-label">Solopreneur / freelancer</span>
-        <span class="au-price"><small>from</small> €490</span>
+        <span class="au-price"><small>from</small> €390</span>
         <span class="au-meta">for 3 automations</span>
         <span class="au-blurb">Freelancers, scientists, consultants, digital nomads. One person, one setup.</span>
       </button>
       <button type="button" class="au-card" aria-pressed="false" data-aud="team" onclick="auPick('team')">
         <span class="au-card-label">Startup / small team</span>
-        <span class="au-price"><small>from</small> €1,490</span>
+        <span class="au-price"><small>from</small> €1,390</span>
         <span class="au-meta">for 3 automations · up to 5 seats</span>
         <span class="au-blurb">Small companies that want the whole team on the same page. Up to 5 seats.</span>
       </button>
@@ -831,7 +831,7 @@ function copyEmail(){
 }
 
 // Automate page: card picks audience, form shows that audience's fields, Web3Forms emails me.
-const AU={solo:{label:'Solo',price:'€490',xmas:'€390'},team:{label:'Team',price:'€1,490',xmas:'€1,390'}};
+const AU={solo:{label:'Solo',price:'€390',xmas:'€290'},team:{label:'Team',price:'€1,390',xmas:'€1,290'}};
 // ponytail: Christmas discount switches itself off on 1 Jan 2027; delete this block afterwards
 if(new Date()<new Date('2027-01-01T00:00:00+01:00'))document.querySelectorAll('.au-card').forEach(c=>{
   const a=AU[c.dataset.aud];
