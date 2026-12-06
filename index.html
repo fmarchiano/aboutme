@@ -735,7 +735,7 @@ footer{
           <label class="au-item"><input type="checkbox" name="items" value="Voice dictation"><span><b>Voice dictation</b>Talk instead of typing, in any app.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Call summaries"><span><b>Call summaries</b>Notes and action items in your inbox after every meeting.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Digest generator"><span><b>Digest generator</b>A summary of news or papers on your topic, when you want it, as often as you want it.</span></label>
-          <label class="au-item"><input type="checkbox" name="items" value="Ask your files"><span><b>Ask your files</b>A knowledge base from your Drive, Notion or docs that you can reliably question.</span></label>
+          <label class="au-item"><input type="checkbox" name="items" value="Reliable knowledge base"><span><b>Reliable knowledge base</b>Built from your Drive, Notion or docs, so you can question them.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Custom skills"><span><b>Custom skills</b>Tell me what you repeat every week, I turn each task into a command your assistant runs when you ask.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Connect external tools"><span><b>Connect external tools</b>Your CRM, invoicing or project tracker, wired into your assistant.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Custom report generator"><span><b>Custom report generator</b>A new HTML or PDF report whenever you ask, in your own graphic style.</span></label>
@@ -834,7 +834,7 @@ function auPick(aud){
   auCount();
   f.scrollIntoView({behavior:'smooth',block:'start'});
 }
-const AU_OS=['Ask your files','Voice dictation','Custom skills'];
+const AU_OS=['Reliable knowledge base','Voice dictation','Custom skills'];
 function auOS(){
   document.querySelectorAll('#au-form input[name=items]').forEach(i=>i.checked=AU_OS.includes(i.value));
   auCount();
