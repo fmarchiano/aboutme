@@ -278,6 +278,13 @@ footer{
 .au-item b{display:block;font-weight:500;color:var(--w);font-size:.88rem;}
 .au-item em{font-style:normal;font-size:.58rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-left:.4rem;}
 .au-chip input:focus-visible+span,.au-item input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px;}
+.au-bundle{
+  display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-bottom:.6rem;
+  background:var(--b2);border:1px solid rgba(232,228,216,.08);padding:1.1rem 1.2rem;transition:border-color .2s;
+}
+.au-bundle:hover{border-color:rgba(0,245,255,.35);}
+.au-bundle[aria-pressed="true"]{border-color:var(--accent);}
+.au-bundle b{display:block;font-weight:500;color:var(--w);font-size:.95rem;margin:.35rem 0 .2rem;}
 .au-fields{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
 .au-field{display:flex;flex-direction:column;}
 .au-field input,.au-form textarea{
@@ -717,6 +724,11 @@ footer{
 
       <fieldset>
         <legend>Pick 3</legend>
+        <button type="button" class="au-bundle" id="au-os" aria-pressed="false" onclick="auOS()">
+          <span class="au-card-label">Bundle · Agentic OS</span>
+          <b>Your personal AI system</b>
+          <span class="au-blurb">Three pieces that work together: it knows your files, takes your voice, runs your own skills. One click picks all three.</span>
+        </button>
         <div class="au-items">
           <label class="au-item"><input type="checkbox" name="items" value="Email assistant"><span><b>Email assistant</b>Reads, sorts and drafts replies in Gmail or Outlook.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Calendar assistant"><span><b>Calendar assistant</b>Books meetings, writes prep notes before your calls.</span></label>
@@ -724,6 +736,7 @@ footer{
           <label class="au-item"><input type="checkbox" name="items" value="Call summaries"><span><b>Call summaries</b>Notes and action items in your inbox after every meeting.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Digest generator"><span><b>Digest generator</b>A summary of news or papers on your topic, when you want it, as often as you want it.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Ask your files"><span><b>Ask your files</b>A knowledge base from your Drive, Notion or docs that you can reliably question.</span></label>
+          <label class="au-item"><input type="checkbox" name="items" value="Custom skills"><span><b>Custom skills</b>Tell me what you repeat every week, I turn each task into a command your assistant runs when you ask.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Connect external tools"><span><b>Connect external tools</b>Your CRM, invoicing or project tracker, wired into your assistant.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Custom report generator"><span><b>Custom report generator</b>A new HTML or PDF report whenever you ask, in your own graphic style.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Spreadsheet auto-filler"><span><b>Spreadsheet auto-filler</b>Calculations and filling done for you, every time the data changes.</span></label>
@@ -821,6 +834,11 @@ function auPick(aud){
   auCount();
   f.scrollIntoView({behavior:'smooth',block:'start'});
 }
+const AU_OS=['Ask your files','Voice dictation','Custom skills'];
+function auOS(){
+  document.querySelectorAll('#au-form input[name=items]').forEach(i=>i.checked=AU_OS.includes(i.value));
+  auCount();
+}
 function auState(){
   const f=document.getElementById('au-form');
   const items=[...f.querySelectorAll('input[name=items]:checked:not(:disabled)')].map(i=>i.value);
@@ -831,6 +849,7 @@ function auState(){
 function auCount(){
   if(!auAud)return;
   const{items,quote}=auState();
+  document.getElementById('au-os').setAttribute('aria-pressed',items.length===3&&AU_OS.every(v=>items.includes(v)));
   document.getElementById('au-count').textContent=quote
     ?"Custom · I'll send a quote"
     :items.length+' of 3 selected · from '+AU[auAud].price;
