@@ -727,19 +727,19 @@ footer{
         <button type="button" class="au-bundle" id="au-os" aria-pressed="false" onclick="auOS()">
           <span class="au-card-label">Bundle · Agentic OS</span>
           <b>Your personal AI system</b>
-          <span class="au-blurb">Tired of typing when you could just talk? Of answers you can't trust? Of doing the same task over and over? This is the package you're looking for. One click picks all three.</span>
+          <span class="au-blurb">Tired of typing when you could just talk? Of answers you can't trust? Of doing the same task over and over? This is the package you're looking for. One click adds voice and the knowledge base, then pick one skill: from the list or your own.</span>
         </button>
         <div class="au-items">
           <label class="au-item"><input type="checkbox" name="items" value="Email assistant"><span><b>Email assistant</b>Reads, sorts and drafts replies in Gmail or Outlook.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Calendar assistant"><span><b>Calendar assistant</b>Books meetings, writes prep notes before your calls.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Voice dictation"><span><b>Voice dictation</b>Talk instead of typing, in any app.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Call summaries"><span><b>Call summaries</b>Notes and action items in your inbox after every meeting.</span></label>
-          <label class="au-item"><input type="checkbox" name="items" value="Digest generator"><span><b>Digest generator</b>A summary of news or papers on your topic, when you want it, as often as you want it.</span></label>
+          <label class="au-item"><input type="checkbox" name="items" value="Digest generator" data-skill><span><b>Digest generator<em>Skill</em></b>A summary of news or papers on your topic, when you want it, as often as you want it.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Reliable knowledge base"><span><b>Reliable knowledge base</b>Built from your Drive, Notion or docs, so you can question them.</span></label>
-          <label class="au-item"><input type="checkbox" name="items" value="Custom skills"><span><b>Custom skills</b>Tell me what you repeat every week, I turn each task into a command your assistant runs when you ask.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Connect external tools"><span><b>Connect external tools</b>Your CRM, invoicing or project tracker, wired into your assistant.</span></label>
-          <label class="au-item"><input type="checkbox" name="items" value="Custom report generator"><span><b>Custom report generator</b>Send me an example file or template: you get a new HTML or PDF report in that style whenever you ask.</span></label>
-          <label class="au-item"><input type="checkbox" name="items" value="Spreadsheet auto-filler"><span><b>Spreadsheet auto-filler</b>Calculations and filling done for you, every time the data changes.</span></label>
+          <label class="au-item"><input type="checkbox" name="items" value="Custom report generator" data-skill><span><b>Custom report generator<em>Skill</em></b>Send me an example file or template: you get a new HTML or PDF report in that style whenever you ask.</span></label>
+          <label class="au-item"><input type="checkbox" name="items" value="Spreadsheet auto-filler" data-skill><span><b>Spreadsheet auto-filler<em>Skill</em></b>Calculations and filling done for you, every time the data changes.</span></label>
+          <label class="au-item"><input type="checkbox" name="items" value="One custom skill" data-skill><span><b>One custom skill<em>Skill</em></b>A repeating task of yours that isn't on the list, turned into a command your assistant runs when you ask.</span></label>
           <label class="au-item" data-aud="team"><input type="checkbox" name="items" value="Team training"><span><b>Team training<em>Team</em></b>A live session on using AI well in daily work.</span></label>
           <label class="au-item" data-aud="team"><input type="checkbox" name="items" value="Shared setup"><span><b>Shared setup<em>Team</em></b>The same assistant config rolled out to every seat.</span></label>
           <label class="au-item" data-aud="team"><input type="checkbox" name="items" value="Team knowledge base"><span><b>Team knowledge base<em>Team</em></b>One assistant that answers from your internal docs, for everyone.</span></label>
@@ -834,9 +834,13 @@ function auPick(aud){
   auCount();
   f.scrollIntoView({behavior:'smooth',block:'start'});
 }
-const AU_OS=['Reliable knowledge base','Voice dictation','Custom skills'];
+const AU_OS=['Reliable knowledge base','Voice dictation'];
 function auOS(){
-  document.querySelectorAll('#au-form input[name=items]').forEach(i=>i.checked=AU_OS.includes(i.value));
+  let skill=false;
+  document.querySelectorAll('#au-form input[name=items]').forEach(i=>{
+    if(i.hasAttribute('data-skill')){i.checked=i.checked&&!skill;skill||=i.checked;}
+    else i.checked=AU_OS.includes(i.value);
+  });
   auCount();
 }
 function auState(){
@@ -849,7 +853,7 @@ function auState(){
 function auCount(){
   if(!auAud)return;
   const{items,quote}=auState();
-  document.getElementById('au-os').setAttribute('aria-pressed',items.length===3&&AU_OS.every(v=>items.includes(v)));
+  document.getElementById('au-os').setAttribute('aria-pressed',items.length===3&&AU_OS.every(v=>items.includes(v))&&!!document.querySelector('#au-form input[data-skill]:checked'));
   document.getElementById('au-count').textContent=quote
     ?"Custom · I'll send a quote"
     :items.length+' of 3 selected · from '+AU[auAud].price;
