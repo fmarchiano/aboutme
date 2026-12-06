@@ -248,6 +248,8 @@ footer{
 .au-card-label{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
 .au-price{display:block;font-size:2.4rem;font-weight:600;letter-spacing:-.02em;color:var(--w);margin:.6rem 0 .1rem;}
 .au-price small{font-size:.85rem;font-weight:400;letter-spacing:.06em;color:var(--dim);}
+.au-price s{font-size:.5em;font-weight:400;color:var(--dim);margin-right:.2rem;}
+.au-xmas{display:block;font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:-.6rem 0 1rem;}
 .au-meta{display:block;font-size:.75rem;color:var(--dim);letter-spacing:.06em;margin-bottom:1rem;}
 .au-blurb{display:block;font-size:.88rem;font-weight:300;color:var(--dim2);line-height:1.6;}
 .au-note{font-size:.8rem;font-weight:300;color:var(--dim);line-height:1.65;margin:1.2rem 0 0;max-width:80ch;}
@@ -829,7 +831,14 @@ function copyEmail(){
 }
 
 // Automate page: card picks audience, form shows that audience's fields, Web3Forms emails me.
-const AU={solo:{label:'Solo',price:'€490'},team:{label:'Team',price:'€1,490'}};
+const AU={solo:{label:'Solo',price:'€490',xmas:'€390'},team:{label:'Team',price:'€1,490',xmas:'€1,390'}};
+// ponytail: Christmas discount switches itself off on 1 Jan 2027; delete this block afterwards
+if(new Date()<new Date('2027-01-01T00:00:00+01:00'))document.querySelectorAll('.au-card').forEach(c=>{
+  const a=AU[c.dataset.aud];
+  c.querySelector('.au-price').innerHTML='<small>from</small> <s>'+a.price+'</s> '+a.xmas;
+  c.querySelector('.au-meta').insertAdjacentHTML('afterend','<span class="au-xmas">Christmas price · December only</span>');
+  a.price=a.xmas;
+});
 let auAud=null;
 function auPick(aud){
   auAud=aud;
