@@ -280,13 +280,12 @@ footer{
 .au-chip input:focus-visible+span,.au-item input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px;}
 .au-group{font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:1.8rem 0 .7rem;}
 legend+.au-group{margin-top:0;}
-.au-bundle{
-  display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-bottom:.6rem;
-  background:var(--b2);border:1px solid rgba(232,228,216,.08);padding:1.1rem 1.2rem;transition:border-color .2s;
-}
-.au-bundle:hover{border-color:rgba(0,245,255,.35);}
-.au-bundle[aria-pressed="true"]{border-color:var(--accent);}
-.au-bundle b{display:block;font-weight:500;color:var(--w);font-size:.95rem;margin:.35rem 0 .2rem;}
+.au-skill{grid-column:1/-1;background:var(--b2);border:1px solid rgba(232,228,216,.08);padding:.9rem 1rem;}
+.au-skill>b{display:block;font-weight:500;color:var(--w);font-size:.88rem;}
+.au-skill>p{font-size:.8rem;font-weight:300;color:var(--dim);margin:.15rem 0 .5rem;}
+.au-skill-list{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;}
+.au-skill .au-item span,.au-skill .au-item input:checked+span{background:none;border-color:transparent;padding:.5rem 0 .5rem 1.6rem;}
+.au-skill .au-item span::before{left:0;top:.65rem;}
 .au-fields{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
 .au-field{display:flex;flex-direction:column;}
 .au-field input,.au-form textarea{
@@ -313,7 +312,7 @@ legend+.au-group{margin-top:0;}
 .au-err button{font:inherit;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;}
 @media(max-width:760px){
   .au-steps{grid-template-columns:1fr 1fr;}
-  .au-cards,.au-items,.au-fields{grid-template-columns:1fr;}
+  .au-cards,.au-items,.au-fields,.au-skill-list{grid-template-columns:1fr;}
 }
 
 /* ── PUBLICATIONS VIZ ── */
@@ -734,21 +733,19 @@ legend+.au-group{margin-top:0;}
           <label class="au-item"><input type="checkbox" name="items" value="Connect external tools"><span><b>Connect external tools</b>Your CRM, invoicing or project tracker, wired into your assistant.</span></label>
         </div>
         <p class="au-group">Agentic OS</p>
-        <button type="button" class="au-bundle" id="au-os" aria-pressed="false" onclick="auOS()">
-          <span class="au-card-label">Bundle</span>
-          <b>Your personal AI system</b>
-          <span class="au-blurb">Tired of typing when you could just talk? Of answers you can't trust? Of doing the same task over and over? This is the package you're looking for. One click adds voice and the knowledge base, then pick one skill: from the list or your own.</span>
-        </button>
         <div class="au-items">
           <label class="au-item"><input type="checkbox" name="items" value="Voice dictation"><span><b>Voice dictation</b>Talk instead of typing, in any app.</span></label>
           <label class="au-item"><input type="checkbox" name="items" value="Reliable knowledge base"><span><b>Reliable knowledge base</b>Built from your Drive, Notion or docs, so you can question them.</span></label>
-        </div>
-        <p class="au-group">Skills · pick a suggested one or describe your own</p>
-        <div class="au-items">
-          <label class="au-item"><input type="checkbox" name="items" value="Digest generator" data-skill><span><b>Digest generator</b>A summary of news or papers on your topic, when you want it, as often as you want it.</span></label>
-          <label class="au-item"><input type="checkbox" name="items" value="Custom report generator" data-skill><span><b>Custom report generator</b>Send me an example file or template: you get a new HTML or PDF report in that style whenever you ask.</span></label>
-          <label class="au-item"><input type="checkbox" name="items" value="Spreadsheet auto-filler" data-skill><span><b>Spreadsheet auto-filler</b>Calculations and filling done for you, every time the data changes.</span></label>
-          <label class="au-item"><input type="checkbox" name="items" value="One custom skill" data-skill><span><b>One custom skill</b>A repeating task of yours that isn't on the list, turned into a command your assistant runs when you ask.</span></label>
+          <div class="au-skill">
+            <b>Skills</b>
+            <p>Tick a suggested one or describe your own. Each tick counts as one.</p>
+            <div class="au-skill-list">
+              <label class="au-item"><input type="checkbox" name="items" value="Digest generator"><span><b>Digest generator</b>A summary of news or papers on your topic, when you want it, as often as you want it.</span></label>
+              <label class="au-item"><input type="checkbox" name="items" value="Custom report generator"><span><b>Custom report generator</b>Send me an example file or template: you get a new HTML or PDF report in that style whenever you ask.</span></label>
+              <label class="au-item"><input type="checkbox" name="items" value="Spreadsheet auto-filler"><span><b>Spreadsheet auto-filler</b>Calculations and filling done for you, every time the data changes.</span></label>
+              <label class="au-item"><input type="checkbox" name="items" value="One custom skill"><span><b>One custom skill</b>A repeating task of yours that isn't on the list, turned into a command your assistant runs when you ask.</span></label>
+            </div>
+          </div>
         </div>
         <div data-aud="team">
           <p class="au-group">Team</p>
@@ -848,15 +845,6 @@ function auPick(aud){
   auCount();
   f.scrollIntoView({behavior:'smooth',block:'start'});
 }
-const AU_OS=['Reliable knowledge base','Voice dictation'];
-function auOS(){
-  let skill=false;
-  document.querySelectorAll('#au-form input[name=items]').forEach(i=>{
-    if(i.hasAttribute('data-skill')){i.checked=i.checked&&!skill;skill||=i.checked;}
-    else i.checked=AU_OS.includes(i.value);
-  });
-  auCount();
-}
 function auState(){
   const f=document.getElementById('au-form');
   const items=[...f.querySelectorAll('input[name=items]:checked:not(:disabled)')].map(i=>i.value);
@@ -867,7 +855,6 @@ function auState(){
 function auCount(){
   if(!auAud)return;
   const{items,quote}=auState();
-  document.getElementById('au-os').setAttribute('aria-pressed',items.length===3&&AU_OS.every(v=>items.includes(v))&&!!document.querySelector('#au-form input[data-skill]:checked'));
   document.getElementById('au-count').textContent=quote
     ?"Custom · I'll send a quote"
     :items.length+' of 3 selected · from '+AU[auAud].price;
